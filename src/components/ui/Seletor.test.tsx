@@ -27,7 +27,7 @@ const OPCOES = [
 
 let host: HTMLDivElement;
 let root: Root;
-let aoMudar: ReturnType<typeof vi.fn>;
+let aoMudar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
 const montar = (props: Partial<React.ComponentProps<typeof Seletor>> = {}) => {
   act(() => {

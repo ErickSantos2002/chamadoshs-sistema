@@ -79,7 +79,7 @@ const chamadoCom = (extra: Partial<Chamado> = {}): Chamado =>
 
 let host: HTMLDivElement;
 let root: Root;
-let aoMudar: ReturnType<typeof vi.fn>;
+let aoMudar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
 const montar = async (quem: React.ContextType<typeof AuthContext>, chamado: Chamado) => {
   await act(async () => {
@@ -274,7 +274,7 @@ describe('Qualidade — atendimento pela rota restrita', () => {
 
   let atender: MockInstance<typeof chamadosService.atender>;
   let atualizar: MockInstance<typeof chamadosService.atualizar>;
-  let recarregar: ReturnType<typeof vi.fn>;
+  let recarregar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
   const montarQ = async (quem: React.ContextType<typeof AuthContext>, chamado: Chamado) => {
     await act(async () => {
@@ -750,8 +750,8 @@ describe('TI — a versão (API-12)', () => {
   };
   const SEM_RESPOSTA = { code: 'ECONNABORTED', request: {}, message: 'timeout of 30000ms exceeded' };
 
-  let recarregar: ReturnType<typeof vi.fn>;
-  let guardar: ReturnType<typeof vi.fn>;
+  let recarregar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
+  let guardar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
   const montarTI = async (chamado: Chamado) => {
     await act(async () => {
       root.render(
@@ -917,7 +917,7 @@ describe('Qualidade — a fila (aguardando atribuição)', () => {
 
   let atualizar: MockInstance<typeof chamadosService.atualizar>;
   let atender: MockInstance<typeof chamadosService.atender>;
-  let recarregar: ReturnType<typeof vi.fn>;
+  let recarregar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
   const montarF = async (quem: React.ContextType<typeof AuthContext>, chamado: Chamado) => {
     await act(async () => {

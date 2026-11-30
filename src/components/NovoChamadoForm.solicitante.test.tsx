@@ -80,9 +80,9 @@ const AVISO_DE_CONFIRMACAO = 'A escolha do solicitante aparece quando suas permi
 
 let host: HTMLDivElement;
 let root: Root;
-let criar: ReturnType<typeof vi.fn>;
+let criar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 let listarUsuarios: MockInstance<typeof usuariosService.listar>;
-let aoCriar: ReturnType<typeof vi.fn>;
+let aoCriar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
 const arvore = (conteudo: React.ReactNode) => (
   <ThemeProvider>
