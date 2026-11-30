@@ -13,12 +13,11 @@ informação se perde entre quem escreve o código e quem sobe.
 
 ---
 
-## [1.11.4] — não publicada
+## [1.11.4] — 2026-11-30
 
 Por Rickelme David. Branch `chore/sec-dep-01c-docker-build` (ambiente de
-build e imagem final, SEC-DEP-01, etapa C). Preparada em 30/11/2026; a data
-do aviso de novidades (`src/data/novidades.ts`) é a da preparação, e deve
-ser trocada pela da publicação.
+build e imagem final, SEC-DEP-01, etapa C). Preparada e publicada em
+30/11/2026.
 
 ### ⚠️ Requer ação no deploy
 
@@ -77,11 +76,17 @@ ser trocada pela da publicação.
     testes automatizados, numa única execução, com `.env` fictício de
     endereço não local. A versão 1.11.4 preparada passou na mesma suíte
     completa.
-  - Os testes da AUTH-01 rodam em ambiente simulado. Não houve nova rodada
-    em navegador real, e não houve homologação em produção.
-- **Primeiro build no servidor.** A imagem nova ainda não foi construída no
-  Easypanel; o primeiro build lá será o da própria publicação. Não há
-  imagem anterior guardada: a volta é por reversão na `main` e novo build.
+  - Os testes da AUTH-01 rodam em ambiente simulado. Antes da publicação,
+    não houve nova rodada em navegador real nem homologação em produção.
+  - Após a implantação, a homologação funcional em navegador real foi
+    aprovada em 11 de 11 cenários, incluindo troca de conta e logout entre
+    abas da AUTH-01. Os resultados funcionais foram informados pelo
+    responsável, que executou a homologação; não há capturas nem logs dela
+    neste repositório.
+- **Primeiro build no servidor.** O primeiro build da infraestrutura nova
+  no Easypanel ocorreu durante a publicação de 30/11/2026. Não há rollback
+  por imagem anterior comprovado; a estratégia de recuperação documentada
+  depende de reversão no Git e novo build.
 
 ---
 
