@@ -21,7 +21,7 @@ import { Modal } from './Modal';
 
 let host: HTMLDivElement;
 let root: Root;
-let aoFechar: ReturnType<typeof vi.fn>;
+let aoFechar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
 const montar = (props: Partial<React.ComponentProps<typeof Modal>> = {}) => {
   act(() => {

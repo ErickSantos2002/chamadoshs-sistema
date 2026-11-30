@@ -76,9 +76,9 @@ const CRIADO = {
 
 let host: HTMLDivElement;
 let root: Root;
-let criar: ReturnType<typeof vi.fn>;
-let aoCriar: ReturnType<typeof vi.fn>;
-let aoCancelar: ReturnType<typeof vi.fn>;
+let criar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
+let aoCriar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
+let aoCancelar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 let naLista: number[] = [];
 let atendentes: MockInstance<typeof chamadosService.listarAtendentesQualidade>;
 

@@ -25,7 +25,7 @@ type Valor = React.ContextType<typeof AuthContext>;
 
 let host: HTMLDivElement;
 let root: Root;
-let aoFechar: ReturnType<typeof vi.fn>;
+let aoFechar: ReturnType<typeof vi.fn<(...args: any[]) => any>>;
 
 const montar = async (sessaoAlterada: { conta: string } | null, comModal: boolean) => {
   const valor = { user: { id: 7, username: 'usuario.ficticio.a' }, sessaoAlterada } as unknown as Valor;
