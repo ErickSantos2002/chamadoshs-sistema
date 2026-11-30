@@ -13,6 +13,78 @@ informação se perde entre quem escreve o código e quem sobe.
 
 ---
 
+## [1.11.4] — não publicada
+
+Por Rickelme David. Branch `chore/sec-dep-01c-docker-build` (ambiente de
+build e imagem final, SEC-DEP-01, etapa C). Preparada em 30/11/2026; a data
+do aviso de novidades (`src/data/novidades.ts`) é a da preparação, e deve
+ser trocada pela da publicação.
+
+### ⚠️ Requer ação no deploy
+
+- Rebuild da imagem do front, agora com o `dockerfile` novo. Só o front
+  muda: sem API nova, sem variável, sem migration. O `nginx.conf` é o mesmo
+  da 1.11.3.
+
+### Changed
+
+- **Imagem de build em Node 24 LTS**: `node:20-alpine` dá lugar a
+  `node:24.22.3-alpine3.24`.
+- **`npm ci` no lugar de `npm install`**: a instalação segue exatamente o
+  `package-lock.json` e falha se ele divergir do `package.json`.
+- **Imagem final em nginx 1.30.8 Alpine Slim**: `nginx:1.25-alpine` dá lugar
+  a `nginx:1.30.8-alpine-slim`, a linha estável, sem os módulos opcionais
+  que o `nginx.conf` do projeto não carrega.
+- **Imagens fixadas por digest**, além da tag exata: o mesmo `dockerfile`
+  constrói a partir das mesmas imagens até alguém trocar os dois de
+  propósito.
+- Nenhuma mudança funcional no front: código, dependências e `nginx.conf`
+  são os da 1.11.3. A preparação desta versão só atualizou o versionamento e
+  adicionou uma entrada no aviso de novidades.
+
+### Security
+
+- O build e a imagem final saem de linhas sem suporte (Node 20 e
+  nginx 1.25).
+- A imagem final fica com menos pacotes: nos ensaios, de 71 pacotes Alpine
+  na variante completa para 21 na Slim, sem `libxml2` e sem `libexpat`.
+  A varredura da imagem final caiu de 13 achados (6 altos, 7 médios) na
+  variante completa para 1 médio na Slim.
+
+### Limites conhecidos
+
+- **Uma vulnerabilidade média segue aberta na imagem final**:
+  CVE-2026-4738, na `zlib` 1.3.2-r1. O risco foi aceito temporariamente
+  (decisão D40, de 27/11/2026), só para essa CVE e só para a imagem
+  `nginx:1.30.8-alpine-slim` no digest fixado. Reavaliação em 08/01/2027.
+  A vulnerabilidade não foi corrigida; a correção definitiva é trocar por
+  uma imagem oficial que traga a `zlib` corrigida.
+- **Esta versão não corrige as demais vulnerabilidades conhecidas**:
+  - os achados do estágio de build, que não compõe a imagem final mas
+    participa da construção, não foram tratados;
+  - os cinco alertas do `npm audit` continuam abertos (`vitest`,
+    `tinypool`, `@vitest/mocker`, `react-router` e `react-router-dom`);
+  - a migração do Vitest e a decisão sobre o React Router ficam para etapas
+    próprias.
+- A varredura cobre pacotes, com a base do dia do ensaio; não cobre a
+  configuração do nginx nem a aplicação, e não prova ausência de
+  vulnerabilidades.
+- **Cobertura da validação**:
+  - A imagem foi construída e testada duas vezes fora de produção, no
+    GitHub Actions (build, respostas HTTP, rotas da aplicação e cache). O
+    `dockerfile` do segundo ensaio é o desta versão.
+  - Localmente, com Node 24, a branch da etapa C passou em 1.952 de 1.952
+    testes automatizados, numa única execução, com `.env` fictício de
+    endereço não local. A versão 1.11.4 preparada passou na mesma suíte
+    completa.
+  - Os testes da AUTH-01 rodam em ambiente simulado. Não houve nova rodada
+    em navegador real, e não houve homologação em produção.
+- **Primeiro build no servidor.** A imagem nova ainda não foi construída no
+  Easypanel; o primeiro build lá será o da própria publicação. Não há
+  imagem anterior guardada: a volta é por reversão na `main` e novo build.
+
+---
+
 ## [1.11.3] — 2026-11-26
 
 Por Rickelme David. Branches `chore/sec-dep-01a-dependencias-navegador` e

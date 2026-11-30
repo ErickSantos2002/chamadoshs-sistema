@@ -30,6 +30,17 @@ export interface VersaoNovidade {
 
 export const NOVIDADES: VersaoNovidade[] = [
   {
+    versao: '1.11.4',
+    data: '2026-11-30',
+    itens: [
+      {
+        tipo: 'melhoria',
+        texto:
+          'Atualizamos a infraestrutura interna do ChamadosHS para melhorar a manutenção e a segurança do sistema. Não há mudanças nas funcionalidades ou na forma de utilização.',
+      },
+    ],
+  },
+  {
     versao: '1.11.3',
     data: '2026-11-26',
     itens: [
