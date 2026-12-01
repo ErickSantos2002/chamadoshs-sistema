@@ -13,6 +13,88 @@ informação se perde entre quem escreve o código e quem sobe.
 
 ---
 
+## [1.11.5] — não publicada
+
+Por Rickelme David. Branches `chore/sec-dep-01d-vitest4`,
+`test/sec-dep-01d-router-baseline` e `chore/sec-dep-01d-react-router7`
+(segurança das dependências, SEC-DEP-01, etapa D; PRs #26, #27 e #28).
+Preparada em 01/12/2026; a data do aviso de novidades
+(`src/data/novidades.ts`) é a da preparação, e deve ser trocada pela da
+publicação.
+
+### ⚠️ Requer ação no deploy
+
+- Rebuild da imagem do front. Só o front muda: sem API nova, sem variável
+  nova, sem migration. O `dockerfile` e o `nginx.conf` são os mesmos da
+  1.11.4.
+
+### Security
+
+- **React Router 6.30.6 → 7.18.7** (`react-router` e `react-router-dom`),
+  declarado em versão exata. É a única dependência de produção que muda.
+  Saem do `package-lock.json` os dois alertas moderados do `npm audit` que
+  só tinham correção na linha 7. Com o roteador novo entram `cookie` 1.1.1
+  e `set-cookie-parser` 2.7.3, dependências dele, e sai
+  `@remix-run/router`.
+- **Vitest 3.2.7 → 4.1.12**, declarado em versão exata, com as dependências
+  de teste que ele traz. Saem os alertas de `vitest`, `tinypool` e
+  `@vitest/mocker`. São ferramentas de teste e não vão para o navegador.
+- **Evolução do `npm audit` ao longo da SEC-DEP-01:** 17 alertas antes da
+  1.11.3, 5 depois dela, 2 depois da troca do Vitest e nenhum depois da
+  troca do React Router. O `npm audit` executado sobre esta versão
+  preparada não aponta alertas.
+
+### Changed
+
+- Nenhuma funcionalidade nova e nenhuma mudança intencional de comportamento
+  ou no uso da API.
+- **Carregamento de página preservado.** Na linha 7, o roteador passa a
+  trocar de rota dentro de uma transição do React; ao abrir uma página
+  ainda não baixada, a tela anterior ficaria parada, sem indicador, até a
+  nova chegar. A opção `useTransitions={false}` no `BrowserRouter`
+  (`src/main.tsx`) mantém o comportamento de antes: a tela anterior sai e
+  aparece o "Carregando...".
+- O arquivo principal de JavaScript cresce de 391,68 kB para 409,01 kB
+  (de 129,66 kB para 135,58 kB com gzip), por conta do roteador novo.
+- A preparação desta versão só atualizou o versionamento e adicionou uma
+  entrada no aviso de novidades.
+
+### Added
+
+- **37 testes de navegação** (`src/navegacao.test.tsx`): acesso sem sessão,
+  rotas com sessão, área administrativa, página carregada sob demanda,
+  endereço inexistente, login, logout e sessão recusada. Foram escritos
+  sobre o roteador antigo e serviram de régua para a troca. Nenhuma
+  expectativa foi alterada para a linha 7.
+
+### Limites conhecidos
+
+- **O `npm audit` cobre as dependências do npm, não a imagem Docker.** Zero
+  alertas ali não significa ausência de vulnerabilidades no sistema.
+- **A vulnerabilidade média da imagem final segue aberta**: CVE-2026-4738,
+  na `zlib`, com risco aceito temporariamente (decisão D40) e reavaliação
+  em 08/01/2027. Os achados do estágio de build da imagem também seguem sem
+  tratamento.
+- **A auditoria final da SEC-DEP-01 não foi feita.** Ela depende da
+  publicação desta versão.
+- **Cobertura da validação**, toda local, com Node 24:
+  - A versão 1.11.5 preparada passou em 1.989 de 1.989 testes
+    automatizados, numa única execução, com `.env` fictício de endereço não
+    local. O repositório não tem execução automática de testes.
+  - Os testes de navegação usam o roteador em memória e simulam as páginas
+    internas. O `BrowserRouter` com o histórico real do navegador e o
+    redirecionamento por sessão recusada não são exercitados de ponta a
+    ponta; a opção `useTransitions={false}` em `src/main.tsx` é conferida
+    pelo código e pelo build, não por teste que monte esse arquivo.
+  - Outros 15 arquivos de teste montam um roteador em memória próprio, sem
+    essa opção. Todos passam.
+  - Os testes da AUTH-01 rodam em ambiente simulado. Antes da publicação,
+    não houve rodada em navegador real nem homologação em produção.
+- **Recuperação.** Não há rollback por imagem anterior comprovado; a
+  estratégia documentada depende de reversão no Git e novo build.
+- O `npm ls` acusa um conflito de versões entre o `react-helmet` e o
+  React 19. É anterior a esta versão e não envolve o roteador.
+
 ## [1.11.4] — 2026-11-30
 
 Por Rickelme David. Branch `chore/sec-dep-01c-docker-build` (ambiente de
