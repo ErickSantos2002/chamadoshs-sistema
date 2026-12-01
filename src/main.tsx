@@ -88,7 +88,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <ThemeProvider>
         <AuthProvider>
           <ChamadosProvider>
-            <BrowserRouter>
+            {/* Sem transição do React na troca de rota: enquanto a página de destino
+                é baixada, entra o "Carregando..." do `Suspense`, como na linha 6 do
+                roteador. Com a transição (padrão da linha 7), a tela anterior ficaria
+                parada, sem indicador, até a nova chegar. */}
+            <BrowserRouter useTransitions={false}>
               <App />
             </BrowserRouter>
           </ChamadosProvider>

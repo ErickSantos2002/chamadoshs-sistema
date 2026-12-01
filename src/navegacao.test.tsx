@@ -176,7 +176,8 @@ const montar = async (entradas: string[], indice = entradas.length - 1) => {
       <ThemeProvider>
         <AuthProvider>
           <ChamadosProvider>
-            <MemoryRouter initialEntries={entradas} initialIndex={indice}>
+            {/* `useTransitions={false}`: a mesma configuração do `BrowserRouter` em `main.tsx`. */}
+            <MemoryRouter initialEntries={entradas} initialIndex={indice} useTransitions={false}>
               <Sonda />
               <App />
             </MemoryRouter>
